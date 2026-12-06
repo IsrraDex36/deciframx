@@ -1,96 +1,109 @@
 import Image from "next/image"
+import Link from "next/link"
 import { Lock, Zap, Heart } from "lucide-react"
 import { DecoderInput } from "@/components/decoder-input"
 import { InfoSection } from "@/components/info-section"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { PrivacyModal } from "@/components/privacy-modal"
 
+const badges = [
+  { icon: Lock, label: "Tu información nunca sale del navegador" },
+  { icon: Zap, label: "Sin registro" },
+  { icon: Heart, label: "Gratis" },
+] as const
+
 export default function Home() {
   return (
-    <div className="relative min-h-screen selection:bg-primary/10">
+    <div className="relative flex min-h-dvh flex-col selection:bg-primary/10">
       {/* Skip to content link for a11y */}
-      <a 
-        href="#main-content" 
+      <a
+        href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-background focus:text-foreground focus:ring-2 focus:ring-ring focus:rounded-sm border border-border"
       >
         Saltar al contenido principal
       </a>
 
-      {/* Top Header Row */}
-      <div className="absolute top-4 right-4 sm:top-6 sm:right-8 z-50">
-        <ThemeToggle />
-      </div>
+      {/* Top bar: marca a la izquierda, navegación y tema a la derecha */}
+      <header className="shell flex items-center justify-between gap-4 py-4 sm:py-6">
+        <Link href="/" className="flex min-w-0 items-center gap-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <Image
+            src="/logo.png"
+            alt=""
+            width={40}
+            height={40}
+            className="size-9 shrink-0 rounded-md object-contain sm:size-10 dark:bg-white dark:p-1"
+            priority
+          />
+          <span className="truncate text-lg font-bold tracking-tighter text-foreground sm:text-xl">
+            DescífraMX.
+          </span>
+        </Link>
+        <nav aria-label="Principal" className="flex items-center gap-1 sm:gap-2">
+          <a
+            href="#preguntas"
+            className="hidden min-h-11 items-center rounded-sm px-3 text-sm text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
+          >
+            Preguntas
+          </a>
+          <a
+            href="/documentacion-api"
+            className="hidden min-h-11 items-center rounded-sm px-3 text-sm text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
+          >
+            API
+          </a>
+          <ThemeToggle />
+        </nav>
+      </header>
 
-      <main id="main-content" className="max-w-4xl mx-auto px-4 py-16 sm:py-24 animate-slide-up">
-        {/* Hero Section */}
-        <header className="mb-16 sm:mb-20">
-          <div className="mb-8 flex items-center gap-3">
-            <Image 
-              src="/logo.png" 
-              alt="DescífraMX Logo" 
-              width={48} 
-              height={48} 
-              className="rounded-md object-contain dark:bg-white dark:p-1"
-              priority
-            />
-            <span className="text-xl sm:text-2xl font-bold tracking-tighter text-foreground">
-              DescífraMX.
-            </span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium text-foreground mb-6 tracking-tight leading-[1.1]">
-            Comprende la estructura de tu identidad.
-          </h1>
-          
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl font-light leading-relaxed mb-8">
-            Un diseño transparente para descifrar cada carácter de tu CURP o RFC. Todo se procesa localmente en tu navegador.
-          </p>
-          
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-muted/50 px-3 py-1.5 text-xs font-medium text-foreground border border-border">
-              <Lock className="w-3.5 h-3.5" /> Tu información nunca sale del navegador
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-muted/50 px-3 py-1.5 text-xs font-medium text-foreground border border-border">
-              <Zap className="w-3.5 h-3.5" /> Sin registro
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-muted/50 px-3 py-1.5 text-xs font-medium text-foreground border border-border">
-              <Heart className="w-3.5 h-3.5  dark:text-green-500" /> Gratis
-            </span>
-          </div>
-        </header>
-
-        {/* Decoder Section */}
-        <section className="mb-20 sm:mb-32 relative z-10" aria-label="Decodificador principal">
-          <DecoderInput />
-        </section>
-
-        {/* Info Section */}
-        <InfoSection />
-
-        {/* Footer */}
-        <footer className="mt-20 sm:mt-32 py-10 text-sm text-muted-foreground border-t border-border">
-          <div className="flex flex-col sm:flex-row justify-between items-start gap-6">
-            <div className="space-y-3">
-              <p className="text-foreground font-medium">Hecho con 💚 en México</p>
-              <p className="max-w-md text-xs leading-relaxed">
-                DescífraMX no está afiliado al SAT, RENAPO ni ninguna entidad gubernamental mexicana. Es una herramienta 100% educativa y sin telemetría.
+      <main id="main-content" className="shell flex-1 pt-6 pb-16 sm:pt-10 xl:pt-14 3xl:pt-20 animate-slide-up">
+        <DecoderInput
+          intro={
+            <header>
+              <h1 className="mb-5 text-[clamp(2.25rem,1.6rem+2.6vw,4.5rem)] font-medium leading-[1.05] tracking-tight text-balance text-foreground">
+                Comprende la estructura de tu identidad.
+              </h1>
+              <p className="mb-6 max-w-[38rem] text-[clamp(1rem,0.9rem+0.45vw,1.3rem)] font-light leading-relaxed text-pretty text-muted-foreground">
+                Un diseño transparente para descifrar cada carácter de tu CURP o RFC. Todo se procesa localmente en tu navegador.
               </p>
-            </div>
-            <div className="flex flex-wrap gap-4 items-center">
-              <a
-                href="/documentacion-api"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-foreground transition-colors underline underline-offset-4"
-                title="La API procesa solicitudes en servidor (sin almacenamiento persistente)."
-              >
-                API
-              </a>
-              <PrivacyModal />
-            </div>
-          </div>
-        </footer>
+              <ul className="flex flex-wrap items-center gap-2" aria-label="Características">
+                {badges.map(({ icon: Icon, label }) => (
+                  <li
+                    key={label}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-xs font-medium text-foreground"
+                  >
+                    <Icon className="size-3.5 shrink-0" aria-hidden="true" /> {label}
+                  </li>
+                ))}
+              </ul>
+            </header>
+          }
+        />
+
+        <InfoSection />
       </main>
+
+      <footer className="border-t border-border">
+        <div className="shell flex flex-col items-start justify-between gap-6 py-10 text-sm text-muted-foreground sm:flex-row">
+          <div className="space-y-3">
+            <p className="font-medium text-foreground">Hecho con 💚 en México</p>
+            <p className="max-w-md text-xs leading-relaxed">
+              DescífraMX no está afiliado al SAT, RENAPO ni ninguna entidad gubernamental mexicana. Es una herramienta 100% educativa y sin telemetría.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="/documentacion-api"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center underline underline-offset-4 transition-colors hover:text-foreground"
+              title="La API procesa solicitudes en servidor (sin almacenamiento persistente)."
+            >
+              API
+            </a>
+            <PrivacyModal />
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }

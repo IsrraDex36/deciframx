@@ -204,7 +204,7 @@ export default function ApiDocumentationPage() {
   }
 
   return (
-    <main className="max-w-5xl mx-auto px-4 py-14 sm:py-20 animate-slide-up">
+    <main className="shell max-w-6xl! 3xl:max-w-7xl! py-14 sm:py-20 animate-slide-up">
       <header className="mb-10 sm:mb-14">
         <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground mb-4">
           <BookOpen className="h-3.5 w-3.5" />

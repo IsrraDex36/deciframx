@@ -56,7 +56,10 @@ export function DecoderDisplay({ value, segments }: DecoderDisplayProps) {
   return (
     <div className="w-full space-y-10" aria-live="polite">
       {/* Character Display */}
-      <div className="flex flex-wrap justify-center gap-1 sm:gap-2">
+      <div
+        className="char-tiles mx-auto max-w-5xl gap-1.5 @lg:gap-2"
+        style={{ "--n": upperValue.length, "--half": Math.ceil(upperValue.length / 2) } as React.CSSProperties}
+      >
         {upperValue.split("").map((char, index) => {
           const segment = segments.find(
             (s) => index >= s.startIndex && index <= s.endIndex
@@ -81,10 +84,10 @@ export function DecoderDisplay({ value, segments }: DecoderDisplayProps) {
                 delay: isVisible && segment ? (index % 4) * 0.05 : 0 // Small cascade delay
               }}
               className={cn(
-                "relative flex h-12 w-8 sm:h-16 sm:w-11 items-center justify-center rounded-sm text-xl sm:text-2xl font-mono tabular-nums border transition-colors duration-200",
+                "relative flex aspect-[4/5] min-w-0 items-center justify-center rounded-sm font-mono tabular-nums border transition-colors duration-200",
                 isVisible && segment
-                  ? "text-foreground font-medium border-transparent shrink-0 shadow-sm"
-                  : "bg-transparent text-muted-foreground border-border text-sm sm:text-base"
+                  ? "text-foreground font-medium border-transparent shadow-sm"
+                  : "bg-transparent text-muted-foreground border-border"
               )}
             >
               {char}
@@ -95,7 +98,7 @@ export function DecoderDisplay({ value, segments }: DecoderDisplayProps) {
 
       {/* Segment Cards */}
       <motion.div 
-        className="grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-4 @xl:grid-cols-2 @[52rem]:grid-cols-3 sm:gap-5"
         initial="hidden"
         animate="show"
         variants={{
@@ -119,7 +122,7 @@ export function DecoderDisplay({ value, segments }: DecoderDisplayProps) {
               }
             }}
             className={cn(
-              "rounded-lg p-5 bg-card border border-border shadow-sm transition-colors",
+              "min-w-0 rounded-lg p-4 sm:p-5 bg-card border border-border shadow-sm transition-colors",
               index < visibleSegments ? "opacity-100" : "opacity-50 grayscale"
             )}
           >
@@ -131,14 +134,14 @@ export function DecoderDisplay({ value, segments }: DecoderDisplayProps) {
                 {iconMap[segment.icon] || <HelpCircle className="w-5 h-5 text-foreground" />}
               </span>
               <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 mb-2 pb-2">
+                <div className="flex min-w-0 flex-wrap items-center gap-2 mb-2 pb-2">
                   <span
                     className="rounded-sm px-2 py-0.5 text-xs font-mono font-medium text-foreground border border-border"
                     style={{ backgroundColor: segment.color }}
                   >
                     {segment.chars}
                   </span>
-                  <span className="text-sm font-medium text-foreground truncate pl-1">
+                  <span className="min-w-0 text-sm font-medium text-foreground">
                     {segment.label}
                   </span>
                 </div>

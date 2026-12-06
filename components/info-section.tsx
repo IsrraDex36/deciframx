@@ -13,14 +13,37 @@ const sampleWords = [
   "COGE", "COGI", "COJA", "COJE", "COJI", "COJO", "COLA", "CULO", "FALO", "FETO"
 ]
 
+const doesList = [
+  "Valida que la estructura sea correcta",
+  "Explica cada segmento visualmente",
+  "Detecta errores de formato",
+  "Decodifica información embebida en el documento",
+]
+
+const doesNotList = [
+  "Confirmar que existe en RENAPO",
+  "Consultar bases de datos del SAT",
+  "Verificar si está activo o cancelado",
+  "Acceder a datos reales del titular",
+]
+
 export function InfoSection() {
   return (
-    <section className="mt-16 w-full max-w-2xl mx-auto animate-fade-in delay-500 pt-8 border-t border-border">
-      <h2 className="text-xl font-medium flex items-center gap-2 mb-8">
-        <Info className="h-5 w-5 text-muted-foreground" />
-        Preguntas Frecuentes
-      </h2>
-      <Accordion type="single" collapsible className="w-full space-y-1">
+    <section
+      id="preguntas"
+      aria-labelledby="preguntas-titulo"
+      className="mt-20 grid gap-8 border-t border-border pt-10 sm:mt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 3xl:mt-36"
+    >
+      <div className="lg:sticky lg:top-8 lg:self-start">
+        <h2 id="preguntas-titulo" className="flex items-center gap-2 text-xl font-medium sm:text-2xl">
+          <Info className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+          Preguntas Frecuentes
+        </h2>
+        <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
+          Qué hace la herramienta, qué no hace y por qué tu clave se ve como se ve.
+        </p>
+      </div>
+      <Accordion type="single" collapsible className="w-full min-w-0 max-w-4xl space-y-1">
         <AccordionItem value="item-1" className="bg-transparent border-b border-border">
           <AccordionTrigger className="text-left font-medium text-base hover:no-underline hover:text-muted-foreground transition-colors focus-visible:ring-2 focus-visible:ring-ring py-4">
             ¿Cómo funciona?
@@ -33,43 +56,29 @@ export function InfoSection() {
               qué significa cada uno según las reglas oficiales de SEGOB y el SAT.
             </p>
 
-            <div className="overflow-hidden rounded-md border border-border">
-              <table className="w-full text-left text-sm bg-background">
-                <thead>
-                  <tr className="border-b border-border bg-muted/50">
-                    <th className="p-3 font-medium text-foreground w-1/2">
-                      <div className="flex items-center gap-2">
-                        <CheckCircle className="w-4 h-4 text-green-600 dark:text-green-500" /> 
-                        <span>Lo que SÍ hace DescífraMX</span>
-                      </div>
-                    </th>
-                    <th className="p-3 font-medium text-foreground w-1/2 border-l border-border">
-                      <div className="flex items-center gap-2">
-                        <XCircle className="w-4 h-4 text-red-600 dark:text-red-500" /> 
-                        <span>Lo que NO hace DescífraMX</span>
-                      </div>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  <tr>
-                    <td className="p-3">Valida que la estructura sea correcta</td>
-                    <td className="p-3 border-l border-border">Confirmar que existe en RENAPO</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3">Explica cada segmento visualmente</td>
-                    <td className="p-3 border-l border-border">Consultar bases de datos del SAT</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3">Detecta errores de formato</td>
-                    <td className="p-3 border-l border-border">Verificar si está activo o cancelado</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3">Decodifica información embebida en el documento</td>
-                    <td className="p-3 border-l border-border">Acceder a datos reales del titular</td>
-                  </tr>
-                </tbody>
-              </table>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-md border border-border bg-background p-4">
+                <p className="mb-3 flex items-center gap-2 font-medium text-foreground">
+                  <CheckCircle className="size-4 shrink-0 text-green-600 dark:text-green-500" aria-hidden="true" />
+                  Lo que SÍ hace DescífraMX
+                </p>
+                <ul className="space-y-2">
+                  {doesList.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-md border border-border bg-background p-4">
+                <p className="mb-3 flex items-center gap-2 font-medium text-foreground">
+                  <XCircle className="size-4 shrink-0 text-red-600 dark:text-red-500" aria-hidden="true" />
+                  Lo que NO hace DescífraMX
+                </p>
+                <ul className="space-y-2">
+                  {doesNotList.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </AccordionContent>
         </AccordionItem>
