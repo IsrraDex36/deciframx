@@ -93,13 +93,13 @@ export function SummaryCard({ decoded, type, value }: SummaryCardProps) {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: "spring", stiffness: 400, damping: 30, delay: 0.3 }}
         className={cn(
-          "rounded-lg p-4 sm:p-6 transition-colors duration-300 border bg-card shadow-sm overflow-hidden",
+          "@container rounded-lg p-4 sm:p-6 transition-colors duration-300 border bg-card shadow-sm overflow-hidden",
           decoded.isValid
             ? "border-foreground"
             : "border-muted-foreground"
         )}
       >
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex flex-col gap-4 @lg:flex-row @lg:items-start @lg:justify-between">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             {decoded.isValid ? (
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-primary bg-primary text-primary-foreground">
@@ -128,13 +128,13 @@ export function SummaryCard({ decoded, type, value }: SummaryCardProps) {
               </p>
             </div>
           </div>
-          <div className="flex gap-2 shrink-0 sm:flex-nowrap flex-wrap">
+          <div className="grid shrink-0 grid-cols-2 gap-2 @lg:flex">
             <Button
               variant="outline"
               size="sm"
               onClick={handleDownload}
               disabled={isDownloading}
-              className="transition-all hover:bg-secondary focus-visible:ring-2 focus-visible:ring-primary"
+              className="h-11 transition-all hover:bg-secondary focus-visible:ring-2 focus-visible:ring-primary @lg:h-9"
             >
               {isDownloading ? (
                 <>
@@ -152,7 +152,7 @@ export function SummaryCard({ decoded, type, value }: SummaryCardProps) {
               variant="outline"
               size="sm"
               onClick={handleCopy}
-              className="transition-all hover:bg-secondary focus-visible:ring-2 focus-visible:ring-primary"
+              className="h-11 transition-all hover:bg-secondary focus-visible:ring-2 focus-visible:ring-primary @lg:h-9"
             >
               {copied ? (
                 <>
@@ -169,7 +169,12 @@ export function SummaryCard({ decoded, type, value }: SummaryCardProps) {
           </div>
         </div>
 
-        <div className="mt-6 sm:mt-8 grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2">
+        <div
+          className={cn(
+            "mt-6 sm:mt-8 grid grid-cols-1 gap-3 sm:gap-4 @md:grid-cols-2",
+            isCURP ? "@3xl:grid-cols-4" : "@3xl:grid-cols-3"
+          )}
+        >
           <div className="rounded-md bg-muted/30 p-3 sm:p-4 border border-border min-w-0">
             <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest mb-1">
               Identificación

@@ -31,13 +31,13 @@ export function ThemeToggle() {
   }
 
   if (!mounted) {
-    return <div className="w-10 h-10" /> // Placeholder to prevent layout shift
+    return <div className="size-11" /> // Placeholder to prevent layout shift
   }
 
   return (
     <button
       onClick={toggleTheme}
-      className="p-2.5 rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors shadow-sm"
+      className="inline-flex size-11 items-center justify-center rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors shadow-sm"
       aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
       title={isDark ? "Modo claro" : "Modo oscuro"}
     >
